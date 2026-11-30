@@ -1,0 +1,12 @@
+name: Media smoke test
+on: [pull_request, workflow_dispatch]
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: docker compose up -d
+      - run: bash smoke.sh
+      - if: always()
+        run: docker compose logs && docker compose down

@@ -1,0 +1,9 @@
+services:
+  media:
+    image: bluenviron/mediamtx:1.12.3
+    ports:
+      - "127.0.0.1:1935:1935"
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+      - ./recordings:/recordings

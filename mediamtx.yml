@@ -1,0 +1,9 @@
+rtsp: false
+webrtc: false
+srt: false
+hlsVariant: mpegts
+paths:
+  live/lesson:
+    record: true
+    recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+    recordDeleteAfter: 0s
